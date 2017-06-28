@@ -1,7 +1,7 @@
 An overview of features of the `RtmClient` object beyond simply opening a WebSocket. Some of these features may not be exclusive to the RTM Client.
 
+* **Event Emission:** Team events in scope of the token used to connect are emitted by the client by message `type` and, for messages of type `"message"`, by its `subtype`.
 * **Response Management:** Callback functions (or Promises) are associated with every sent message and invoked (or completed) once the Platform responds with an acknowledgement or an error.
-* **Event Emission:**: Team events in scope of the token used to connect are emitted by the client by message `type` and, for messages of type `"message"`, by its `subtype`.
 * **Ping/Pong Management:** At the WebSocket protocol level, the client will respond to pings from the server with a matching pong. In addition, the Slack RTM API defines messages types for "ping" and "pong". This client will send the server a "ping" message on an interval (default interval length is 5 seconds). It expects the server to "pong" within a timeout (default timeout is 20 seconds). The server can "pong" either with an explicit "pong" message or any other non-internal message. If the timeout is reached, the client begins automatic reconnection. The time constants can be configured.
 * **Data Store:** A caching mechanism for team data with an abstract interface: `SlackDataStore`.
   - `MemoryDataStore` is a default implementation
