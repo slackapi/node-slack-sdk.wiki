@@ -8,6 +8,7 @@ An overview of features of the `WebClient` object beyond making simple HTTP requ
   -  **File Handling**: One of the only times a request needs to set a different `Content-Type` is when uploading a file (not using the `content` shortcut), in which case it should be set to `multipart/form-data`. The client also helps handle Buffers and Streams for files (inherited from the [`request`](https://www.npmjs.com/package/request#forms) transport).
 *  **Promise/Callback Hybrid**: Allows users of this client to work with either Promises or callback functions for async control flow.
 *  **Logging:** Logs information at several log levels. Logging function can be configured.
+*  **Pluggable Transport:** The default HTTP "transport" uses the popular [`request`](https://www.npmjs.com/package/request) module. The client allows this to be replaced, which is mostly useful for testing.
 *  **Lifecycle Events**: **TODO** document the lifecycle events of a WebClient
 
 ## API Design Notes
