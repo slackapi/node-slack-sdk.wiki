@@ -1,4 +1,4 @@
-An overview of features of the `WebClient` object beyond making simple HTTP requests. Some of these features may not be exclusive to the Web Client.
+An overview of features of the `WebClient` object beyond making simple HTTP requests.
 
 *  **Automatic Retries**: The client will automatically retry messages when the request fails, the response indicates being rate-limited (respecting the server's `Retry-After` header), or general server errors. The retry parameters are configurable.
 *  **Proxy Support**: Exposes an API to [`HttpsProxyAgent`](https://www.npmjs.com/package/https-proxy-agent) to create an alternative `transport` in order to proxy traffic via another HTTP server. This currently only supports HTTP tunnels.
@@ -10,6 +10,7 @@ An overview of features of the `WebClient` object beyond making simple HTTP requ
 *  **Web API Methods:** The client defines JavaScript methods for all of the Slack Web API methods. These methods all follow a convention for the signature.
 *  **Logging:** Logs information at several log levels. Logging function can be configured.
 *  **Pluggable Transport:** The default HTTP "transport" uses the popular [`request`](https://www.npmjs.com/package/request) module. The client allows this to be replaced, which is mostly useful for testing.
+* **User Agent Instrumentation:** The client reports information about itself via the `User-Agent` request header. The format is `@slack:client/${package version} ${os}/${os version} node/${node version}`
 *  **Lifecycle Events**: **TODO** document the lifecycle events of a WebClient
 
 ## API Design Notes
