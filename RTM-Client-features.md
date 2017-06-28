@@ -1,4 +1,4 @@
-An overview of features of the `RtmClient` object beyond simply opening a WebSocket. Some of these features may not be exclusive to the RTM Client.
+An overview of features of the `RtmClient` object beyond simply opening a WebSocket.
 
 * **Event Emission:** Team events in scope of the token used to connect are emitted by the client by message `type` and, for messages of type `"message"`, by `"message::{subtype}"`.
 * **Response Management:** Callback functions (or Promises) are associated with every sent message and invoked (or completed) once the Platform responds with an acknowledgement or an error. The responses are designed to be resilient to reconnects.
