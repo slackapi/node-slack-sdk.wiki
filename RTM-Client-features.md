@@ -15,3 +15,5 @@ An overview of features of the `RtmClient` object beyond simply opening a WebSoc
 
 
 TODO how do retries work?
+
+**NOTE:** this is a WIP, feel free to contribute edits.
