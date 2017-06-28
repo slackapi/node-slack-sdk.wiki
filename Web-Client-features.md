@@ -7,6 +7,7 @@ An overview of features of the `WebClient` object beyond making simple HTTP requ
 *  **Request Serialization**: Requests are usually sent with method POST and `Content-Type: application/x-www-form-urlencoded`. But some of the values in the body require JSON serialization into a string before serialization of the body into url-encoded data (e.g. attachments and unfurls). The client handles this serialization and allows the user to just use JSON.
   -  **File Handling**: One of the only times a request needs to set a different `Content-Type` is when uploading a file (not using the `content` shortcut), in which case it should be set to `multipart/form-data`. The client also helps handle Buffers and Streams for files (inherited from the [`request`](https://www.npmjs.com/package/request#forms) transport).
 *  **Promise/Callback Hybrid**: Allows users of this client to work with either Promises or callback functions for async control flow.
+*  **Logging:** Logs information at several log levels. Logging function can be configured.
 *  **Lifecycle Events**: TODO document the lifecycle events of a WebClient
 
 ## API Design Notes
