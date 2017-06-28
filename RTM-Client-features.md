@@ -10,6 +10,7 @@ An overview of features of the `RtmClient` object beyond simply opening a WebSoc
 * **Proxy Support:** Exposes an API to [`HttpsProxyAgent`](https://www.npmjs.com/package/https-proxy-agent) to create an alternative `transport` in order to proxy traffic via another HTTP server. This currently only supports HTTP tunnels.
 * **Message Updating:** Exposes functionality for the `chat.update` Web API method.
 * **Convenience Methods:** Defines explicit methods for sending messages of types `typing`, `message`, and `presence_sub`.
+* **Pluggable Transport:** The default WebSocket "transport" uses the popular [`ws`](https://www.npmjs.com/package/ws) module. The client allows this to be replaced, which is mostly useful for testing.
 * **Logging:** Logs information at several log levels. Logging function can be configured.
 * **Lifecycle Events:** **TODO** see `docs/RtmClient Event Lifecycle.xml`
 
