@@ -10,8 +10,9 @@ An overview of features of the `RtmClient` object beyond simply opening a WebSoc
 * **Proxy Support:** Exposes an API to [`HttpsProxyAgent`](https://www.npmjs.com/package/https-proxy-agent) to create an alternative `transport` in order to proxy traffic via another HTTP server. This currently only supports HTTP tunnels.
 * **Message Updating:** Exposes functionality for the `chat.update` Web API method.
 * **Convenience Methods:** Defines explicit methods for sending messages of types `typing`, `message`, and `presence_sub`.
-* **Pluggable Transport:** The default WebSocket "transport" uses the popular [`ws`](https://www.npmjs.com/package/ws) module. The client allows this to be replaced, which is mostly useful for testing.
+* **Pluggable Socket Factory:** The default WebSocket factory comes from the popular [`ws`](https://www.npmjs.com/package/ws) module. The client allows this to be replaced, which is mostly useful for testing.
 * **Logging:** Logs information at several log levels. Logging function can be configured.
+* **User Agent Instrumentation:** The client reports information about itself via the `User-Agent` request header. The format is `@slack:client/${package version} ${os}/${os version} node/${node version}`
 * **Lifecycle Events:** **TODO** see `docs/RtmClient Event Lifecycle.xml`
 
 
