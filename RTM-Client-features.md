@@ -9,11 +9,11 @@ An overview of features of the `RtmClient` object beyond simply opening a WebSoc
 * **Automatic Reconnection:** The client attempts to reconnect if the server initiates a disconnect, if a team migration begins, if the pong timeout is exceeded, or if a recoverable error happens during connection. This feature can be turned off.
 * **Proxy Support:** Exposes an API to [`HttpsProxyAgent`](https://www.npmjs.com/package/https-proxy-agent) to create an alternative `transport` in order to proxy traffic via another HTTP server. This currently only supports HTTP tunnels.
 * **Message Updating:** Exposes functionality for the `chat.update` Web API method.
-* **Convenience Methods:** Defines explicit methods for `typing`, `message`, and `presence_sub` message types.
+* **Convenience Methods:** Defines explicit methods for sending messages of types `typing`, `message`, and `presence_sub`.
 * **Logging:** Logs information at several log levels. Logging function can be configured.
-* **Lifecycle Events:** TODO see `docs/RtmClient Event Lifecycle.xml`
+* **Lifecycle Events:** **TODO** see `docs/RtmClient Event Lifecycle.xml`
 
 
-TODO how do retries work?
+**TODO** how do retries work?
 
 **NOTE:** this is a WIP, feel free to contribute edits.
