@@ -10,7 +10,8 @@ An overview of features of the `WebClient` object beyond making simple HTTP requ
 *  **Web API Methods:** The client defines JavaScript methods for all of the Slack Web API methods. These methods all follow a convention for the signature.
 *  **Logging:** Logs information at several log levels. Logging function can be configured.
 *  **Pluggable Transport:** The default HTTP "transport" uses the popular [`request`](https://www.npmjs.com/package/request) module. The client allows this to be replaced, which is mostly useful for testing.
-* **User Agent Instrumentation:** The client reports information about itself via the `User-Agent` request header. The format is `@slack:client/${package version} ${os}/${os version} node/${node version}`
+*  **User Agent Instrumentation:** The client reports information about itself via the `User-Agent` request header. The format is `@slack:client/${package version} ${os}/${os version} node/${node version}`
+*  **Configurable API URL:** The client has a `slackAPIUrl` configuration property which can be used to change the base URL of requests sent to the API.
 *  **Lifecycle Events**: **TODO** document the lifecycle events of a WebClient
 
 ## API Design Notes
