@@ -16,7 +16,7 @@ For the full discussion, see [#330](https://github.com/slackapi/node-slack-sdk/i
 
 ## What should I change in my app to prepare for v4?
 
-This is the right question to ask! We **highly** recommend updating to v4 as soon as it is available (the maintainers have been trying to keep v3.x compatible with deprecated versions of node for over a year, but due to dependencies who have stopped patching known security vulnerabilities, it has forced our hand to prepare for a major version).
+This is the right question to ask! We **highly** recommend updating to v4 as soon as it is available (the maintainers have been trying to keep v3.x compatible with deprecated versions of Node for over a year, but as some packages that v3.x depends on are missing patches for known security vulnerabilities, we must prepare for a major version).
 
 You can start preparing for this transition today. When you initialize an `RtmClient` object, turn on the `useRtmConnect` option and turn off the `dataStore` option as below:
 
