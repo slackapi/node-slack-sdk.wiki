@@ -45,7 +45,7 @@ web.conversations.info(channelId)
   .catch(error => /* TODO: handle error */);
 ```
 
-If you aren't sure how to translate a specific data store method into a Web API call, file a new issue and we will help you figure it out.
+If you aren't sure how to translate a specific data store method into a Web API call, file a new `question` issue and we will help you figure it out.
 
 You'll notice that this code has become asynchronous. This will likely be the largest challenge in migrating away from the data store, but for most developers it will be worth it.
 
