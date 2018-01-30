@@ -1,1 +1,0 @@
-![](https://ga-beacon.appspot.com/UA-56978219-13?pixel&useReferer)
