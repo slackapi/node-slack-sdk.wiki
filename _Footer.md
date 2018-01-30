@@ -1,1 +1,1 @@
-![Analytics](https://ga-beacon.appspot.com/UA-56978219-13?pixel&useReferer)
+![](https://ga-beacon.appspot.com/UA-56978219-13?pixel&useReferer)
