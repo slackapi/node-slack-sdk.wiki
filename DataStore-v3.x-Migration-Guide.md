@@ -36,7 +36,7 @@ const { RtmClient, WebClient } = require('@slack/client');
 const web = new WebClient('your-token-here');
 
 // Before:
-// const channel = rtm.getChannelById(channelId);
+// const channel = rtm.dataStore.getChannelById(channelId);
 // console.log(`channel info: ${JSON.stringify(channel)}`);
 
 // After:
