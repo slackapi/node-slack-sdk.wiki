@@ -12,7 +12,8 @@ In order to guarantee you at least 90 days to migrate from one major version to 
 2. Within 30 days of that announcement, a new major version release will be available to start developing against.
 3. After a major version's maintenance ends, there will be a 30 day period of soft-maintenance for critical fixes and merging low impact contributions. It then is considered end-of-life.
 
-image here
+![Node v4.x LTS maintenance end in April creates the opportunity to sunset @slack/client v3.x](https://user-images.githubusercontent.com/494795/35949694-aa5d5d6e-0c27-11e8-878c-76f48d637d9e.png)
+_Node v4.x LTS maintenance end in April creates the opportunity to sunset `@slack/client` v3.x_
 
 These commitments are important because it enables both users and maintainers of the Node SDK to establish expectations and plan ahead.
 
