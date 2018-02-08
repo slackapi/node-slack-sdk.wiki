@@ -1,0 +1,1 @@
+This guide outlines the steps you should to take in order to migrate your app from v3.x to v4.x.
