@@ -9,8 +9,7 @@ to go beyond a simple port.
 
 ### Constructor
 
-*  The `slackAPIUrl` option has been renamed to `slackApiUrl`. It was confusing to see two acronyms directly
-   next to each other, but with different casing.
+*  The `slackAPIUrl` option has been renamed to `slackApiUrl` to improve readability.
 *  The `transport` option has been removed. If you used this option to implement proxy support, use the new `agent`
    option as described [below](#proxy-support-with-agent). If you used this option for setting custom TLS configuration,
    use the new `tls` option as described [below](#custom-tls-configuration). If you were using this for
