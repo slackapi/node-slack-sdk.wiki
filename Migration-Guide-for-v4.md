@@ -18,7 +18,9 @@ to go beyond a simple port.
 
 ### All methods
 
-🚨 **All Web API methods no longer take positional arguments.** They each take one argument, an object, in which some
+#### 🚨 **All Web API methods no longer take positional arguments.** 🚨
+
+They each take one argument, an object, in which some
 properties are required and others are optional (depending on the method). You no longer have to memorize or look up
 the order of the arguments. The method arguments are described in the
 [API method documentation](https://api.slack.com/methods). If you are using an editor that understands TypeScript or
