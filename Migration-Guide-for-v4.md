@@ -1,5 +1,3 @@
-# Migration Guide for v4
-
 This migration guide helps you transition an application written using the v3.x series of this package, to the v4.x
 series. This guide focuses specifically on the breaking changes to help get your existing app up and running as
 quickly as possible. In some cases, there may be better techniques for accomplishing what your app already does by
