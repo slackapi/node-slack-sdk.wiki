@@ -57,7 +57,7 @@ web.chat.postMessage(channelId, text, { as_user: true, parse: 'full' }, (error, 
 const { WebClient, ErrorCode } = require('@slack/client')
 const web = new WebClient(token);
 
-web.chat.postMessage({ channel: channelId, text, as_user: true, parse: 'full' })
+web.chat.postMessage({ channel: channelId, text: text, as_user: true, parse: 'full' })
   .then((resp) => { /* success */ })
   .catch((error) => {
     if (error.code === ErrorCode.PlatformError) {
