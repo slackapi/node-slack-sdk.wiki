@@ -18,7 +18,7 @@ Let's dive into these three sets of changes and begin with the 🚨 Breaking Cha
 
 ## 🚨 Breaking Changes 🚨
 
-### 🚨 **All Web API methods no longer allow arbitrary arguments** 🚨
+### 🚨 All Web API methods no longer allow arbitrary arguments 🚨
 
 Previously, the arguments provided to specific methods extended from a [`WebAPICallOptions` TypeScript interface](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts#L68-L70).
 This interface made all API arguments effectively type un-safe: you could place whatever properties you wanted on arguments, and
