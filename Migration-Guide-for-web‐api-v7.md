@@ -2,8 +2,6 @@ This migration guide helps you transition an application written using the `v6.x
 series. This guide focuses specifically on the breaking changes to help get your existing app up and running as
 quickly as possible. 
 
-- [ ] (todo: link to release notes) Learn about all the new features in our `v7.0.0` release notes.
-
 # `@slack/web-api` v7 Changes
 
 This release focusses on the type safety of Slack HTTP API method arguments provided by `@slack/web-api`.
