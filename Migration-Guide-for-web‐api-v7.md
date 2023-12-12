@@ -28,7 +28,7 @@ In v7, in an attempt to improve type safety, we have removed this argument. As a
 
 If you find an issue with any of our method arguments, please let us know by filing an issue in this project!
 
-### 🚨 **Many Web API methods have new, sometimes quite-specific, type constraints
+### 🚨 Many Web API methods have new, sometimes quite-specific, type constraints
 
 A full and detailed list follows, with migration steps where applicable. 
 
