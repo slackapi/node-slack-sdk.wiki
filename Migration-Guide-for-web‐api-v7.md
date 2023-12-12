@@ -4,7 +4,7 @@ quickly as possible.
 
 - [ ] (todo: link to release notes) Learn about all the new features in our `v7.0.0` release notes.
 
-# Method Argument Changes
+# `@slack/web-api` v7 Changes
 
 This release focusses on the type safety of Slack HTTP API method arguments provided by `@slack/web-api`.
 
