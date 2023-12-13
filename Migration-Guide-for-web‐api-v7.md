@@ -39,3 +39,26 @@ This one benefits both TypeScript and JavaScript users! Both API methods and API
 ## 🧑‍🔬 Type tests for method arguments 🧑‍🔬
 
 All of the above-mentioned new TypeScript API argument constraints are exhaustively tested under `test/types/methods`. When in doubt, read these tests to understand exactly what combination of arguments are expected to raise a TypeScript error, and which ones are not.
+
+# 🚨 TypeScript API Argument Changes
+
+Many of the API argument changes follow a similar pattern. Previously, API arguments would be modeled as a 'bag of optional arguments.' While this was a decent approach to at least surface what arguments were available, they did not model certain arguments _well_. In particular, API arguments that had either/or-style constraints (e.g. `chat.postMessage` accepts _either_ `channel` and `blocks` _or_ `channel` and `attachments` - but never all three) could not be modeled with this approach. This could lead developers to a situation where, at runtime, they would get error responses from Slack APIs when using a combination of arguments that were unsupported.
+
+Moving forward, all of our APIs were exhaustively tested and the arguments to them modeled in such a way that would prevent TypeScript developers from using the APIs with an unsupported combination of arguments - ideally preventing ever encountering these avoidable runtime errors.
+
+Without further ado, let's dive in the changes for each API:
+
+## [`admin.analytics.getFile`](https://api.slack.com/methods/admin.analytics.getFile)
+
+Previously, most arguments to this API were optional. Now, the specific combinations of `type`, `date` and `metadata_only` are [more strictly typed to ensure only valid combinations are possible](https://github.com/slackapi/node-slack-sdk/pull/1673/files?diff=unified&w=0#diff-49ab2c95a2115046c53fe532bcd82a4e52434c16fbf1a7fdab08a764321ac0cdR44).
+
+## [`admin.apps.activities.list`](https://api.slack.com/methods/admin.apps.activities.list)
+
+- `component_type` is no longer any `string`, but rather it must be one of: `events_api`, `workflows`, `functions`, `tables`
+- `min_log_level` is no longer any `string`, but rather it must be one of: `trace`, `debug`, `info`, `warn`, `error`, `fatal`
+- `sort_direction` is no longer any `string`, but rather it must be one of: `asc`, `desc`
+- `source` is no longer any `string`, but rather it must be one of: `slack`, `developer`
+
+## [`admin.apps.approve`](https://api.slack.com/methods/admin.apps.approve)
+
+You can no longer provide _both_ `request_id` and `app_id` - this API will only accept one of these arguments.
