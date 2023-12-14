@@ -11,8 +11,9 @@ This release focusses on the type safety of Slack HTTP API method arguments prov
 This release broadly is composed of three significant changes to the `web-api` codebase:
 
 1. 🚨 Breaking changes to API method arguments for TypeScript users (_not_ for JavaScript users),
-2. 📝 Adding a _ton_ of new hand-written JSDocs to provide useful method-specific context and descriptions directly in your IDE, and
-3. 🧑‍🔬 Type tests for method arguments, formalizing some of the co-dependencies and constraints unique to specific API methods
+2. 🧹 We deprecated a few sets of methods that are on their way out,
+3. 📝 Adding a _ton_ of new hand-written JSDocs to provide useful method-specific context and descriptions directly in your IDE, and
+4. 🧑‍🔬 Type tests for method arguments, formalizing some of the co-dependencies and constraints unique to specific API methods
 
 Let's dive into these three sets of changes and begin with the 🚨 Breaking Changes 🚨 to make sure we set you all up for success and an easy migration to v7.
 
@@ -30,7 +31,18 @@ If you find an issue with any of our method arguments, please let us know by [fi
 
 ### 🚨 Many Web API methods have new, sometimes quite-specific, type constraints
 
-Another change that only affects TypeScript projects. A full and detailed list of changes is at the end of this document, with migration steps where applicable. 
+Another change that only affects TypeScript projects. A full and detailed list of changes is at the end of this document, with migration steps where applicable.
+
+## 🧹 Deprecating some methods
+
+The following sets of methods have been deprecated and will be removed in a future major version of `@slack/web-api`:
+
+- `channels.*`
+- `groups.*`
+- `im.*`
+- `mpim.*`
+
+Generally, all of the above methods have equivalents available under the `conversations.*` APIs.
 
 ## 📝 Adding JSDoc to methods and method arguments 📝
 
@@ -122,3 +134,12 @@ This API will now accept either _both_ `team_id` and `user_id`, or _neither_. Pr
 - `sort_dir` will accept either `asc` or `desc`. Previously any `string` was, unfortunately, A-OK.
 - `sort` now only accepts `premium_runs`, whereas previously you could pass it any `string`.
 - `source` now only accepts either `code` or `workflow_builder`, whereas before you could feed it any `string`.
+
+## `apps.manifest.*`
+
+Previously the `manifest` parameter was a `string`. In reality this is a very complex object, which we've done our best to model in excruciating detail.
+
+## `bookmarks.*`
+
+- `type` now accepts only one value: `link`.
+- The `link` parameter (not to be confused with the `type: 'link'` value in the previous point!) was previously optional for the `bookmarks.add` API. That's just silly as a bookmark necessarily requires a link, so it is now a required property. It is, however, optional for the `bookmarks.edit` API.
