@@ -75,3 +75,26 @@ The `restricted_subjects` array is no longer a `string[]` but enforces an array 
 ## `admin.conversations.*`
 
 - The `channel_ids` parameter now must be passed at least one channel ID - no more empty arrays allowed!
+- Similarly, `team_ids` must be passed at least one team ID. Empty arrays: no good.
+- This might sound familiar, but `user_ids` must be passed at least one user ID. Keeping it consistent around here, folks.
+- The `org_wide` and `team_id` parameters influence one another: if `org_wide` is true, `team_id` must not be provided. Conversely, if `team_id` is provided, `org_wide` should be omitted, or, if you really want to include it, it must be `false`. Previously, both properties were simply optional.
+
+### [`admin.conversations.search`](https://api.slack.com/methods/admin.conversations.search)
+
+The `search_channel_types` argument is [now an enumeration of specific values](https://github.com/slackapi/node-slack-sdk/pull/1673/files?diff=unified&w=0#diff-16abafd789456431bd84945a174544e42cf9d0ddda6077b4cfcdd85377a1971eR8), rather than just any old `string` you want.
+
+## `admin.functions.*`
+
+- `function_ids` now requires at least one array element.
+- `visibility` is no longer any `string` and instead an enumeration: `everyone`, `app_collaborators`, `named_entities`, `no_one`.
+
+## `admin.roles.*`
+
+- `entity_ids` now requires at least one array element.
+- `user_ids` must be passed at least one user ID.
+- `sort_dir` will accept either `asc` or `desc`. Previously any `string` was, unfortunately, A-OK.
+
+## `admin.teams.*`
+
+- `team_discoverability` and `discoverability` are now enumerations consisting of: `open`, `closed`, `invite_only`, `unlisted`, rather than any `string`.
+- `channel_ids` must be passed at least one channel ID.
