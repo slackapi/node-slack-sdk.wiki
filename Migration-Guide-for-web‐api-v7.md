@@ -1,6 +1,12 @@
 This migration guide helps you transition an application written using the `v6.x` series of the `@slack/web-api` package to the `v7.x`
 series. This guide focuses specifically on the breaking changes to help get your existing app up and running as
-quickly as possible. 
+quickly as possible.
+
+# Installation
+
+While the new major version is not fully released yet, it is available as a release candidate under version `7.0.0-rc.0`. Install it via:
+
+    npm i @slack/web-api@rc
 
 # `@slack/web-api` v7 Changes
 
