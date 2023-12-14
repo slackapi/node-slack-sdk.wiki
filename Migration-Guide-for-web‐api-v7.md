@@ -52,16 +52,16 @@ Without further ado, let's dive in the changes for each API:
 
 Previously, most arguments to this API were optional. Now, the specific combinations of `type`, `date` and `metadata_only` are [more strictly typed to ensure only valid combinations are possible](https://github.com/slackapi/node-slack-sdk/pull/1673/files?diff=unified&w=0#diff-49ab2c95a2115046c53fe532bcd82a4e52434c16fbf1a7fdab08a764321ac0cdR44).
 
-## [`admin.apps.activities.list`](https://api.slack.com/methods/admin.apps.activities.list)
+## `admin.apps.*`
+
+You can no longer provide _both_ `request_id` and `app_id` - these APIs will only accept one of these arguments. Similarly for `enterprise_id` and `team_id` - only one can be provided, and one of them is required as well.
+
+### [`admin.apps.activities.list`](https://api.slack.com/methods/admin.apps.activities.list)
 
 - `component_type` is no longer any `string`, but rather it must be one of: `events_api`, `workflows`, `functions`, `tables`
 - `min_log_level` is no longer any `string`, but rather it must be one of: `trace`, `debug`, `info`, `warn`, `error`, `fatal`
 - `sort_direction` is no longer any `string`, but rather it must be one of: `asc`, `desc`
 - `source` is no longer any `string`, but rather it must be one of: `slack`, `developer`
-
-## `admin.apps.*`
-
-You can no longer provide _both_ `request_id` and `app_id` - these APIs will only accept one of these arguments. Similarly for `enterprise_id` and `team_id` - only one can be provided, and one of them is required as well.
 
 ## `admin.auth.*`
 
@@ -98,3 +98,27 @@ The `search_channel_types` argument is [now an enumeration of specific values](h
 
 - `team_discoverability` and `discoverability` are now enumerations consisting of: `open`, `closed`, `invite_only`, `unlisted`, rather than any `string`.
 - `channel_ids` must be passed at least one channel ID.
+
+## `admin.users.*`
+
+- `channel_ids` must be passed at least one channel ID. Previously this parameter was a string, so you had to comma-separate your channel IDs manually, as if this was the 1800s.
+- `user_ids` must be passed at least one user ID. Otherwise, what, you're going to invite 0 users? Who do you think you're kidding?
+
+### [`admin.users.list`](https://api.slack.com/methods/admin.users.list)
+
+The `team_id` and `include_deactivated_user_workspaces` parameters were previously both optional. However, they kind of depend on each other. You can either provide a `team_id` and no `include_deactivated_user_workspaces` (or set it to `false`), or set `include_deactivated_user_workspaces` to `true` and omit `team_id`. Otherwise providing both doesn't make any sense at all? We need to be logically consistent, people!
+
+### [`admin.users.session.list`](https://api.slack.com/methods/admin.users.session.list)
+
+This API will now accept either _both_ `team_id` and `user_id`, or _neither_. Previously both properties were optional, which was not ideal.
+
+## `admin.workflows.*`
+
+- `collaborator_ids` must be passed at least one collaborator ID. Collaborating with 0 other humans is not really collaborating, now is it?
+- Similarly, `workflow_ids` must be passed at least one workflow ID.
+
+### [`admin.workflows.search`](https://api.slack.com/methods/admin.workflows.search)
+
+- `sort_dir` will accept either `asc` or `desc`. Previously any `string` was, unfortunately, A-OK.
+- `sort` now only accepts `premium_runs`, whereas previously you could pass it any `string`.
+- `source` now only accepts either `code` or `workflow_builder`, whereas before you could feed it any `string`.
