@@ -143,3 +143,11 @@ Previously the `manifest` parameter was a `string`. In reality this is a very co
 
 - `type` now accepts only one value: `link`.
 - The `link` parameter (not to be confused with the `type: 'link'` value in the previous point!) was previously optional for the `bookmarks.add` API. That's just silly as a bookmark necessarily requires a link, so it is now a required property. It is, however, optional for the `bookmarks.edit` API.
+
+## `chat.*`
+
+- Previously, we didn't model message contents very well. All of the various message-posting APIs (`postEphemeral`, `postMessage`, `scheduleMessage`) would accept `text`, `attachments`, and `blocks`, but all were optional arguments. That's not exactly correct, however. Now, you _must_ provide one of these three. Previously, you could avoid all three if you wished! Additionally, if you use `attachments` or `blocks`, `text` becomes an optional addition for you to specify and will be used as fallback text for notifications.
+- The properties `as_user`, `username`, `icon_emoji` and `icon_url` interact with one another:
+  - If you set `as_user` to `true`, you cannot set `icon_emoji`, `icon_url` or `username`.
+  - You can provide either `icon_emoji` or `icon_url`, but never both.
+- If you set `reply_broadcast` to `true`, then you must also provide a `thread_ts`. Previously, both were optional.
