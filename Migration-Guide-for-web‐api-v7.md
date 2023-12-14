@@ -164,3 +164,35 @@ Previously the `manifest` parameter was a `string`. In reality this is a very co
 - If you provide the `thread_ts` argument, you now must also provide the `channels`, or `channel_id` argument (depending on the method).
 - The `files` array parameter must now be provided at least one element.
 - The `files.remote.*` APIs require one of `file` or `external_id`, but not both. Previously both were optional.
+
+## `reactions.*`
+
+- `channel` and `timestamp` are now required properties for `reactions.add`.
+- `reactions.add` no longer supports the `file` and `file_comment` parameters, as per our [API docs for this method](https://api.slack.com/methods/reactions.add). 
+- `reactions.get` and `reactions.remove` now require to supply one and only one of:
+  - both `channel` and `timestamp`, or
+  - a `file` encoded file ID, or
+  - a `file_comment` ID
+
+## `stars.*`
+
+The `add` and `remove` APIs require one of:
+
+- both `channel` and `timestamp`, or
+- a `file` encoded file ID, or
+- a `file_comment` ID
+
+## `team.*`
+
+- `change_type` is no longer any `string` but an enumeration of: `added`, `removed`, `enabled`, `disabled`, `updated`
+
+## `users.*`
+
+- The deprecated `presence` parameter for [`users.list`](https://api.slack.com/methods/users.list) has been removed.
+- The `profile` parameter for [`users.profile.set`](https://api.slack.com/methods/users.profile.set) has been changed from a string to, basically, any object you wish.
+
+## `views.*`
+
+All `views.*` APIs now accept either a `trigger_id` or an `interactivity_pointer`, as they both effectively serve the same purpose.
+
+In addition, `views.update` now accepts either a `external_id` or a `view_id` parameter - but not both.
