@@ -151,3 +151,16 @@ Previously the `manifest` parameter was a `string`. In reality this is a very co
   - If you set `as_user` to `true`, you cannot set `icon_emoji`, `icon_url` or `username`.
   - You can provide either `icon_emoji` or `icon_url`, but never both.
 - If you set `reply_broadcast` to `true`, then you must also provide a `thread_ts`. Previously, both were optional.
+
+## `conversations.*`
+
+- For APIs that accept either `channel_id` or `invite_id` (`conversations.acceptSharedInvite`), we now enforce specifying one or the other (but not both).
+- For APIs that accept either `emails` or `user_ids` (`conversations.inviteShared`), we now enforce specifying one or the other (but not both).
+- For APIs that accept either `channel` or `users` (`conversations.open`), we now enforce specifying one or the other (but not both).
+
+## `files.*`
+
+- You must provide either `content` or `file`. Previously these were both optional.
+- If you provide the `thread_ts` argument, you now must also provide the `channels`, or `channel_id` argument (depending on the method).
+- The `files` array parameter must now be provided at least one element.
+- The `files.remote.*` APIs require one of `file` or `external_id`, but not both. Previously both were optional.
