@@ -61,4 +61,28 @@ Previously, most arguments to this API were optional. Now, the specific combinat
 
 ## [`admin.apps.approve`](https://api.slack.com/methods/admin.apps.approve)
 
-You can no longer provide _both_ `request_id` and `app_id` - this API will only accept one of these arguments.
+You can no longer provide _both_ `request_id` and `app_id` - this API will only accept one of these arguments. Similarly for `enterprise_id` and `team_id` - only one can be provided, and one of them is required as well.
+
+## [`admin.apps.clearResolution`](https://api.slack.com/methods/admin.apps.clearResolution)
+
+You can no longer provide _both_ `enterprise_id` and `team_id` - this API will only accept one of these arguments, and one of these is required.
+
+## [`admin.apps.requests.cancel`](https://api.slack.com/methods/admin.apps.requests.cancel)
+
+You can no longer provide _both_ `enterprise_id` and `team_id` - this API will only accept one of these arguments, and one of these is required.
+
+## [`admin.apps.requests.list`](https://api.slack.com/methods/admin.apps.requests.list)
+
+You can no longer provide _both_ `enterprise_id` and `team_id` - this API will only accept one of these arguments, and one of these is required.
+
+## [`admin.apps.restrict`](https://api.slack.com/methods/admin.apps.restrict)
+
+You can no longer provide _both_ `request_id` and `app_id` - this API will only accept one of these arguments. Similarly for `enterprise_id` and `team_id` - only one can be provided, and one of them is required as well.
+
+## [`admin.apps.restricted.list`](https://api.slack.com/methods/admin.apps.restricted.list)
+
+You can no longer provide _both_ `enterprise_id` and `team_id` - this API will only accept one of these arguments, and one of these is required.
+
+## [`admin.apps.uninstall`](https://api.slack.com/methods/admin.apps.uninstall)
+
+You can no longer provide _both_ `enterprise_id` and `team_id` - this API will only accept one of these arguments, and one of these is required.
