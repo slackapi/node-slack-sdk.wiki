@@ -59,30 +59,19 @@ Previously, most arguments to this API were optional. Now, the specific combinat
 - `sort_direction` is no longer any `string`, but rather it must be one of: `asc`, `desc`
 - `source` is no longer any `string`, but rather it must be one of: `slack`, `developer`
 
-## [`admin.apps.approve`](https://api.slack.com/methods/admin.apps.approve)
+## `admin.apps.*`
 
-You can no longer provide _both_ `request_id` and `app_id` - this API will only accept one of these arguments. Similarly for `enterprise_id` and `team_id` - only one can be provided, and one of them is required as well.
+You can no longer provide _both_ `request_id` and `app_id` - these APIs will only accept one of these arguments. Similarly for `enterprise_id` and `team_id` - only one can be provided, and one of them is required as well.
 
-## [`admin.apps.clearResolution`](https://api.slack.com/methods/admin.apps.clearResolution)
+## `admin.auth.*`
 
-You can no longer provide _both_ `enterprise_id` and `team_id` - this API will only accept one of these arguments, and one of these is required.
+- `entity_type` is no longer any `string` and is now an enum that only accepts the only valid value: `USER`
+- `policy_name` is no longer any `string` and is now an enum that only accepts the only valid value: `email_password`
 
-## [`admin.apps.requests.cancel`](https://api.slack.com/methods/admin.apps.requests.cancel)
+## `admin.barriers.*`
 
-You can no longer provide _both_ `enterprise_id` and `team_id` - this API will only accept one of these arguments, and one of these is required.
+The `restricted_subjects` array is no longer a `string[]` but enforces an array with the exact values `['im', 'mpim', 'call']` - which these APIs demands (see e.g. [`admin.barriers.create` usage info](https://api.slack.com/methods/admin.barriers.create#markdown)).
 
-## [`admin.apps.requests.list`](https://api.slack.com/methods/admin.apps.requests.list)
+## `admin.conversations.*`
 
-You can no longer provide _both_ `enterprise_id` and `team_id` - this API will only accept one of these arguments, and one of these is required.
-
-## [`admin.apps.restrict`](https://api.slack.com/methods/admin.apps.restrict)
-
-You can no longer provide _both_ `request_id` and `app_id` - this API will only accept one of these arguments. Similarly for `enterprise_id` and `team_id` - only one can be provided, and one of them is required as well.
-
-## [`admin.apps.restricted.list`](https://api.slack.com/methods/admin.apps.restricted.list)
-
-You can no longer provide _both_ `enterprise_id` and `team_id` - this API will only accept one of these arguments, and one of these is required.
-
-## [`admin.apps.uninstall`](https://api.slack.com/methods/admin.apps.uninstall)
-
-You can no longer provide _both_ `enterprise_id` and `team_id` - this API will only accept one of these arguments, and one of these is required.
+- The `channel_ids` parameter now must be passed at least one channel ID - no more empty arrays allowed!
