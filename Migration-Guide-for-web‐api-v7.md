@@ -14,7 +14,7 @@ This release focusses on the type safety of Slack HTTP API method arguments prov
 
 **If you use this package in a JavaScript project, no such guidance is provided and the breaking changes listed below do not apply to you.**
 
-This release broadly is composed of three significant changes to the `web-api` codebase:
+This release broadly is composed of four significant changes to the `web-api` codebase:
 
 1. 🚨 Breaking changes to API method arguments for TypeScript users (_not_ for JavaScript users),
 2. 🧹 We deprecated a few sets of methods that are on their way out,
