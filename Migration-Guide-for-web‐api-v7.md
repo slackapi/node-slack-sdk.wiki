@@ -4,21 +4,22 @@ quickly as possible.
 
 # Installation
 
-While the new major version is not fully released yet, it is available as a release candidate under version `7.0.0-rc.0`. Install it via:
-
-    npm i @slack/web-api@rc
+    npm i @slack/web-api
 
 # `@slack/web-api` v7 Changes
+
+**TL;DR**: this package now supports only node v18 and newer, and HTTP API arguments passed to methods in this project in the context of a  TypeScript project are stricter.
 
 This release focusses on the type safety of Slack HTTP API method arguments provided by `@slack/web-api`. If you use this package in a TypeScript project, many of the HTTP API methods now have stricter argument typing, which hopefully helps guide developers towards proper argument usage for Slack's HTTP API methods.
 
 **If you use this package in a JavaScript project, no such guidance is provided and the breaking changes listed below do not apply to you.**
 
-This release broadly is composed of four significant changes to the `web-api` codebase:
+This release broadly is composed of five significant changes to the `web-api` codebase:
 
+1. ⬆️ The minimum supported (and thus tested) version of node.js is now v18,
 1. 🚨 Breaking changes to API method arguments for TypeScript users (_not_ for JavaScript users),
 2. 🧹 We deprecated a few sets of methods that are on their way out,
-3. 📝 Adding a _ton_ of new hand-written JSDocs to provide useful method-specific context and descriptions directly in your IDE, and
+3. 📝 Added a _ton_ of new hand-written JSDocs to provide useful method-specific context and descriptions directly in your IDE, and
 4. 🧑‍🔬 Type tests for method arguments, formalizing some of the co-dependencies and constraints unique to specific API methods
 
 Let's dive into these three sets of changes and begin with the 🚨 Breaking Changes 🚨 to make sure we set you all up for success and an easy migration to v7.
