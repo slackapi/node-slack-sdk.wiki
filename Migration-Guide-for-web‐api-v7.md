@@ -146,6 +146,10 @@ This API will now accept either _both_ `team_id` and `user_id`, or _neither_. Pr
 
 Previously the `manifest` parameter was a `string`. In reality this is a very complex object, which we've done our best to model in excruciating detail.
 
+## `auth.test`
+
+Previously this method could be called without any arguments. Now, arguments are required. The migration path is to pass an empty object (`{}`) to `auth.test`.
+
 ## `bookmarks.*`
 
 - `type` now accepts only one value: `link`.
