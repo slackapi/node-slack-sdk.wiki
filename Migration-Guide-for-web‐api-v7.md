@@ -142,6 +142,10 @@ This API will now accept either _both_ `team_id` and `user_id`, or _neither_. Pr
 - `sort` now only accepts `premium_runs`, whereas previously you could pass it any `string`.
 - `source` now only accepts either `code` or `workflow_builder`, whereas before you could feed it any `string`.
 
+## `apps.connections.open`
+
+Previously this method could be called without any arguments. Now, arguments are required. The migration path is to pass an empty object (`{}`) to `apps.connections.open`.
+
 ## `apps.manifest.*`
 
 Previously the `manifest` parameter was a `string`. In reality this is a very complex object, which we've done our best to model in excruciating detail.
